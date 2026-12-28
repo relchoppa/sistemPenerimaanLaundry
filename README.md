@@ -78,6 +78,10 @@ Pilihan lain menampilkan pesan kesalahan dan meminta masukan ulang.
 | `laporanRentang()` | Membuat laporan berdasarkan rentang tanggal |
 | `cetakFaktur()` | Mencetak faktur penerimaan laundry |
 | `cetakLaporan()` | Mencetak tabel laporan transaksi |
+| `bacaBaris()` | Membaca satu baris masukan dan mendeteksi input yang terlalu panjang |
+| `pesanTidakValid()` | Menampilkan pesan data tidak valid |
+| `formatRupiah()` | Mengubah nilai biaya menjadi format Rupiah |
+| `inputNomor()` | Membaca nomor transaksi yang akan dicari atau diubah |
 
 ## Data Masukan dan Validasi
 
@@ -90,6 +94,11 @@ Pilihan lain menampilkan pesan kesalahan dan meminta masukan ulang.
 | Total berat | Salah satu jenis layanan harus memiliki berat > 0 |
 | Pilihan menu | 0 sampai 6 |
 | Nomor transaksi | Harus sesuai dengan transaksi yang tersimpan |
+| Nomor transaksi | Harus sesuai dengan transaksi yang tersimpan |
+| Berat per layanan | Maksimal 1000 kg |
+| Nama pelanggan | Maksimal 49 karakter |
+| Tahun | Minimal 1900 |
+| Rentang tanggal | Tanggal awal ≤ tanggal akhir |
 
 Jika data transaksi tidak valid, program menampilkan pesan berikut dan meminta data diisi ulang:
 
@@ -129,6 +138,8 @@ Perubahan status hanya dapat dilakukan secara berurutan:
 ```text
 PROSES → SELESAI → DIAMBIL
 ```
+
+Sebelum status diubah, program meminta konfirmasi (y/n).
 
 ## Format Nomor Transaksi
 
