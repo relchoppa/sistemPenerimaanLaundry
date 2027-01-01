@@ -9,7 +9,7 @@ Tugas Besar Dasar Pemrograman. Program ini membantu petugas laundry mencatat tra
 | Nama | NIM |
 |---|---|
 | Farrel Aditya Hermawan | 261511044 |
-| Azriel | 2615110** |
+| Muhammad Azriel Febriansyah | 261511058 |
 
 ## Fitur
 
