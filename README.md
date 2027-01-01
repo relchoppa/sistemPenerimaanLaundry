@@ -29,10 +29,10 @@ Tugas Besar Dasar Pemrograman. Program ini membantu petugas laundry mencatat tra
 
 ## Jenis Layanan
 
-| Kode | Jenis Layanan | Tarif per kg |
-|---|---|---|
-| 1 | Cuci Saja | Rp8.000 |
-| 2 | Cuci + Setrika | Rp10.000 |
+| Jenis Layanan | Tarif per kg |
+|---|---|
+| Cuci Saja | Rp8.000 |
+| Cuci + Setrika | Rp10.000 |
 
 ## Alur Program
 
