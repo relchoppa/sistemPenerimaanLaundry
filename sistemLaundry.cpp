@@ -63,6 +63,82 @@ void ubahStatus();
 void laporanHarian();
 void laporanRentang();
 
+/*=====Input=====*/
+bool bacaBaris(const char pesan[], char hasil[], int ukuran) {
+    string teks;
+    while (true) {
+        cout << pesan;
+        if (!getline(cin, teks)) {
+            cin.clear();
+            return false;
+        }
+        if (teks.empty()) {
+            pesanTidakValid();
+        } else if (static_cast<int>(teks.length()) >= ukuran) {
+            cout << "Input terlalu panjang. Maksimal " << ukuran - 1 << " karakter.\n";
+        } else {
+            strcpy(hasil, teks.c_str());
+            return true;
+        }
+    }
+}
+
+void pesanTidakValid() {
+    cout << "Data Transaksi tidak Valid!\n";
+    cout << "Ulangi pengisian data.\n";
+}
+
+void inputNomor(char no[]) {
+    bacaBaris("Masukkan nomor transaksi: ", no, 20);
+}
+
+/*=====Validasi=====*/
+bool validasiTanggal(const char tgl[]) {
+    if (strlen(tgl) != 10 || tgl[4] != '-' || tgl[7] != '-') return false;
+
+    for (int i = 0; i < 10; i++) {
+        if (i == 4 || i == 7) continue;
+        if (!isdigit(static_cast<unsigned char>(tgl[i]))) return false;
+    }
+
+    int tahun = atoi(string(tgl, 4).c_str());
+    int bulan = atoi(string(tgl + 5, 2).c_str());
+    int hari = atoi(string(tgl + 8, 2).c_str());
+    if (tahun < 1900 || bulan < 1 || bulan > 12) return false;
+
+    const int hariDalamBulan[] = {31,28,31,30,31,30,31,31,30,31,30,31};
+    int maksimum = hariDalamBulan[bulan - 1];
+    bool kabisat = (tahun % 400 == 0) || (tahun % 4 == 0 && tahun % 100 != 0);
+    if (bulan == 2 && kabisat) maksimum = 29;
+
+    return hari >= 1 && hari <= maksimum;
+}
+
+void inputTanggal(const char pesan[], char tgl[]) {
+    while (true) {
+        if (!bacaBaris(pesan, tgl, 11)) return;
+        if (validasiTanggal(tgl)) return;
+        pesanTidakValid();
+        cout << "Gunakan format YYYY-MM-DD, contoh 2026-12-18.\n";
+    }
+}
+
+float inputBerat(const char pesan[]) {
+    string baris;
+    while (true) {
+        cout << pesan;
+        getline(cin, baris);
+        stringstream ss(baris);
+        float berat;
+        char sisa;
+        if ((ss >> berat) && !(ss >> sisa) && berat >= 0 && berat <= 1000) {
+            return berat;
+        }
+        pesanTidakValid();
+        cout << "Berat harus berupa angka dari 0 sampai 1000 kg.\n";
+    }
+}
+
 /*=====Main=====*/
 int main() {
     return 0;
