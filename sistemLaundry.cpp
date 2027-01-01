@@ -139,6 +139,42 @@ float inputBerat(const char pesan[]) {
     }
 }
 
+/*=====Perhitungan dan Format=====*/
+double hitungTotal(float kc, float ks) {
+    return kc * TARIF_CUCI + ks * TARIF_SETRIKA;
+}
+
+int hitungLamaHari(float totalKg) {
+    if (totalKg <= 2) return 1;
+    if (totalKg <= 5) return 2;
+    if (totalKg <= 10) return 3;
+    return 4;
+}
+
+void hitungEstimasi(const char tgl[], int lama, char hasil[]) {
+    int tahun = atoi(string(tgl, 4).c_str());
+    int bulan = atoi(string(tgl + 5, 2).c_str());
+    int hari = atoi(string(tgl + 8, 2).c_str());
+
+    tm waktu = {};
+    waktu.tm_year = tahun - 1900;
+    waktu.tm_mon = bulan - 1;
+    waktu.tm_mday = hari + lama;
+    waktu.tm_hour = 12;
+    waktu.tm_isdst = -1;
+    mktime(&waktu);
+
+    sprintf(hasil, "%04d-%02d-%02d",
+            waktu.tm_year + 1900, waktu.tm_mon + 1, waktu.tm_mday);
+}
+
+void formatTanggal(const char asal[], char hasil[]) {
+    if (strlen(asal) == 10)
+        sprintf(hasil, "%.2s-%.2s-%.4s", asal + 8, asal + 5, asal);
+    else
+        strcpy(hasil, "-");
+}
+
 /*=====Main=====*/
 int main() {
     return 0;
