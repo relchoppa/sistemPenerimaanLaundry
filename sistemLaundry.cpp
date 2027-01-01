@@ -1,8 +1,3 @@
-/*
-| Farrel Aditya Hermawan | 261511044 |
-| Muhammad Azriel Febriansyah | 261511058 |
-*/
-
 #include <iostream>
 #include <fstream>
 #include <sstream>
