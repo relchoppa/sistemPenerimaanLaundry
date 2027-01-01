@@ -175,6 +175,24 @@ void formatTanggal(const char asal[], char hasil[]) {
         strcpy(hasil, "-");
 }
 
+const char* teksStatus(char status) {
+    if (status == 'P') return "PROSES";
+    if (status == 'S') return "SELESAI";
+    if (status == 'D') return "DIAMBIL";
+    return "TIDAK DIKETAHUI";
+}
+
+string formatRupiah(double nilai) {
+    long long angka = static_cast<long long>(nilai + 0.5);
+    string teks = to_string(angka);
+    int posisi = static_cast<int>(teks.length()) - 3;
+    while (posisi > 0) {
+        teks.insert(posisi, ".");
+        posisi -= 3;
+    }
+    return "Rp" + teks;
+}
+
 /*=====Main=====*/
 int main() {
     return 0;
